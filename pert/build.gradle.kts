@@ -42,12 +42,6 @@ android {
         localeFilters += listOf("en", "pl")
     }
 
-    lint {
-        // Print issues in the CI log, not only in the HTML report.
-        textReport = true
-        textOutput = file("stdout")
-    }
-
     testOptions {
         unitTests.isReturnDefaultValues = true
     }

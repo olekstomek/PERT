@@ -1,0 +1,4 @@
+<resources>
+    <!-- Window theme only: everything on screen is drawn by Compose (see ui/theme/Theme.kt). -->
+    <style name="Theme.Pert" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

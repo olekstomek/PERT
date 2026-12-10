@@ -5,11 +5,16 @@ plugins {
 
 android {
     namespace = "pl.olekstomek.pert"
-    compileSdk = 37
+    // Compose 1.13 needs the Android 17 QPR SDK (API 37.1+).
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "pl.olekstomek.pert"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 37
         versionCode = 7
         versionName = "2.0"

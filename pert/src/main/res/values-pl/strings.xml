@@ -1,0 +1,36 @@
+<resources>
+    <string name="estimate_title">Oszacuj zadanie</string>
+    <string name="estimate_description">Wpisz trzy szacunki tego samego zadania w dowolnej jednostce (godziny, dni, story pointy). PERT zamieni je na oczekiwany czas i jego niepewność.</string>
+    <string name="optimistic_time">Optymistyczny</string>
+    <string name="optimistic_time_hint">Gdy wszystko pójdzie dobrze</string>
+    <string name="most_likely_time">Najbardziej prawdopodobny</string>
+    <string name="most_likely_time_hint">Tak zwykle bywa</string>
+    <string name="pessimistic_time">Pesymistyczny</string>
+    <string name="pessimistic_time_hint">Gdy wiele rzeczy pójdzie źle</string>
+    <string name="error_empty">Wpisz wartość</string>
+    <string name="error_not_a_number">Wpisz liczbę, np. 2,5</string>
+    <string name="error_wrong_order">Musi być: optymistyczny ≤ prawdopodobny ≤ pesymistyczny</string>
+    <string name="remember_results">Dodaj wynik do listy zadań</string>
+    <string name="remember_results_description">Sumuje sekwencję zadań</string>
+    <string name="calculate_estimate">Oblicz</string>
+
+    <string name="result_title">Wynik</string>
+    <string name="result_values">Szacunki: %1$s / %2$s / %3$s</string>
+    <string name="expected_time">Oczekiwany czas</string>
+    <string name="standard_deviation">Odchylenie standardowe (σ)</string>
+    <string name="range_95" formatted="false">Z 95% szansą między</string>
+
+    <string name="saved_tasks_title">Lista zadań (%1$d)</string>
+    <string name="saved_tasks_empty">Brak zadań. Włącz „Dodaj wynik do listy zadań” i oblicz, żeby zsumować kilka zadań.</string>
+    <string name="summary_title">Wszystkie zadania razem</string>
+    <string name="remove_last_task">Usuń ostatnie</string>
+    <string name="remove_all_tasks">Usuń wszystkie</string>
+    <string name="task_list_empty_message">Lista zadań jest pusta</string>
+
+    <string name="share">Udostępnij</string>
+    <string name="share_text">PERT (Program Evaluation and Review Technique) w Google Play: https://play.google.com/store/apps/details?id=pl.olekstomek.pert</string>
+    <string name="more_options">Więcej opcji</string>
+    <string name="clear_fields">Wyczyść pola</string>
+    <string name="about_github">O aplikacji / zgłoszenia (GitHub)</string>
+    <string name="more_apps">Więcej aplikacji</string>
+</resources>

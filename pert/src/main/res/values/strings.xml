@@ -1,20 +1,41 @@
 <resources>
-    <string name="app_name">PERT</string>
-    <string name="optimistic_time">Optimistic time</string>
-    <string name="normal_time">Normal time</string>
-    <string name="pessimistic_time">Pessimistic time</string>
-    <string name="enter_hours">Enter value</string>
-    <string name="calculate_estimate">Calculate estimate</string>
-    <string name="remember_the_result_to_calculate_the_standard_deviation_of_the_entire_task_sequence_when_calculating_multiple_tasks">
-        Remember the result to calculate the standard deviation of the entire task sequence (when calculating multiple
-        tasks)
-    </string>
-    <string name="number_of_saved_tasks">Number of saved tasks: %d</string>
-    <string name="remove_last_task_from_memory">Remove last task from memory</string>
-    <string name="remove_all_tasks_from_memory">Remove all tasks from memory</string>
-    <string name="about_github">» About app / Issues (GitHub)</string>
-    <string name="clear_fields">▓ Clear all fields</string>
+    <string name="app_name" translatable="false">PERT</string>
+
+    <string name="estimate_title">Estimate a task</string>
+    <string name="estimate_description">Enter three estimates of the same task in any unit (hours, days, story points). PERT turns them into an expected duration and its uncertainty.</string>
+    <string name="optimistic_time">Optimistic</string>
+    <string name="optimistic_time_hint">If everything goes well</string>
+    <string name="most_likely_time">Most likely</string>
+    <string name="most_likely_time_hint">What usually happens</string>
+    <string name="pessimistic_time">Pessimistic</string>
+    <string name="pessimistic_time_hint">If many things go wrong</string>
+    <string name="error_empty">Enter a value</string>
+    <string name="error_not_a_number">Enter a number, e.g. 2.5</string>
+    <string name="error_wrong_order">Must be: optimistic ≤ most likely ≤ pessimistic</string>
+    <string name="remember_results">Add the result to the task list</string>
+    <string name="remember_results_description">Sums up a sequence of tasks</string>
+    <string name="calculate_estimate">Calculate</string>
+
+    <string name="result_title">Result</string>
+    <string name="result_values">Estimates: %1$s / %2$s / %3$s</string>
+    <string name="expected_time">Expected duration</string>
+    <string name="standard_deviation">Standard deviation (σ)</string>
+    <string name="range_95" formatted="false">95% chance between</string>
+    <string name="range_value" translatable="false">%1$.1f – %2$.1f</string>
+    <string name="value_1f" translatable="false">%1$.1f</string>
+
+    <string name="saved_tasks_title">Task list (%1$d)</string>
+    <string name="saved_tasks_empty">No tasks yet. Turn on “Add the result to the task list” and calculate to sum up several tasks.</string>
+    <string name="saved_task_row" translatable="false">#%1$d   %2$s / %3$s / %4$s   →   %5$.1f ± %6$.1f</string>
+    <string name="summary_title">All tasks together</string>
+    <string name="remove_last_task">Remove last</string>
+    <string name="remove_all_tasks">Remove all</string>
+    <string name="task_list_empty_message">The task list is empty</string>
+
+    <string name="share">Share</string>
+    <string name="share_text">PERT (Program Evaluation and Review Technique) on Google Play: https://play.google.com/store/apps/details?id=pl.olekstomek.pert</string>
+    <string name="more_options">More options</string>
+    <string name="clear_fields">Clear fields</string>
+    <string name="about_github">About the app / issues (GitHub)</string>
     <string name="more_apps">More apps</string>
-    <string name="canNotBeEmpty">Can not be empty</string>
-    <string name="share_button">share button</string>
 </resources>

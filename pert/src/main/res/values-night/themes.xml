@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.Pert" parent="android:Theme.Material.NoActionBar" />
+</resources>

@@ -18,7 +18,7 @@
     <string name="result_values">Szacunki: %1$s / %2$s / %3$s</string>
     <string name="expected_time">Oczekiwany czas</string>
     <string name="standard_deviation">Odchylenie standardowe (σ)</string>
-    <string name="range_95">Z 95% szansą między</string>
+    <string name="range_95" formatted="false">Z 95% szansą między</string>
 
     <string name="saved_tasks_title">Lista zadań (%1$d)</string>
     <string name="saved_tasks_empty">Brak zadań. Włącz „Dodaj wynik do listy zadań” i oblicz, żeby zsumować kilka zadań.</string>

@@ -20,7 +20,7 @@
     <string name="result_values">Estimates: %1$s / %2$s / %3$s</string>
     <string name="expected_time">Expected duration</string>
     <string name="standard_deviation">Standard deviation (σ)</string>
-    <string name="range_95">95% chance between</string>
+    <string name="range_95" formatted="false">95% chance between</string>
     <string name="range_value" translatable="false">%1$.1f – %2$.1f</string>
     <string name="value_1f" translatable="false">%1$.1f</string>
 

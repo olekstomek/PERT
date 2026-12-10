@@ -52,11 +52,36 @@ class PertEstimateTest {
     }
 
     @Test
-    fun `95 percent range is expected time plus minus two sigma, never below zero`() {
-        val range = PertEstimate(1.0, 3.0, 12.0).range95
-        assertEquals(4.166666666666667 - 2 * 1.8333333333333333, range.start, delta)
-        assertEquals(4.166666666666667 + 2 * 1.8333333333333333, range.endInclusive, delta)
+    fun `95 percent range is expected time plus minus two sigma`() {
+        // E = 5, sigma = 1: 3..7, well inside 2..8, so nothing is clamped.
+        val range = PertEstimate(2.0, 5.0, 8.0).range95
+        assertEquals(3.0, range.start, delta)
+        assertEquals(7.0, range.endInclusive, delta)
+    }
+
+    @Test
+    fun `95 percent range never goes beyond optimistic and pessimistic`() {
+        // E = 8.5, sigma = 1.5: E + 2 sigma = 11.5 would be more than the pessimistic 10.
+        val skewedRight = PertEstimate(1.0, 10.0, 10.0).range95
+        assertEquals(5.5, skewedRight.start, delta)
+        assertEquals(10.0, skewedRight.endInclusive, delta)
+
+        // E = 2.5, sigma = 1.5: E - 2 sigma = -0.5 would be less than the optimistic 1 (and below zero).
+        val skewedLeft = PertEstimate(1.0, 1.0, 10.0).range95
+        assertEquals(1.0, skewedLeft.start, delta)
+        assertEquals(5.5, skewedLeft.endInclusive, delta)
 
         assertEquals(0.0, PertEstimate(0.0, 0.5, 12.0).range95.start, delta)
+    }
+
+    @Test
+    fun `summary range is bounded by sums of optimistic and pessimistic estimates`() {
+        val summary = PertSummary.of(listOf(PertEstimate(1.0, 10.0, 10.0), PertEstimate(2.0, 2.0, 2.0)))
+
+        assertEquals(3.0, summary.optimistic, delta)
+        assertEquals(12.0, summary.pessimistic, delta)
+        // E = 10.5, sigma = 1.5: unclamped 7.5..13.5.
+        assertEquals(7.5, summary.range95.start, delta)
+        assertEquals(12.0, summary.range95.endInclusive, delta)
     }
 }

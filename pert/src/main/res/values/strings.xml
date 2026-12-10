@@ -30,7 +30,9 @@
     <string name="summary_title">All tasks together</string>
     <string name="remove_last_task">Remove last</string>
     <string name="remove_all_tasks">Remove all</string>
-    <string name="task_list_empty_message">The task list is empty</string>
+    <string name="saved_task_description">Task %1$d: optimistic %2$s, most likely %3$s, pessimistic %4$s. Expected %5$.1f, standard deviation %6$.1f</string>
+    <string name="tasks_removed">All tasks removed</string>
+    <string name="undo">Undo</string>
 
     <string name="share">Share</string>
     <string name="share_text">PERT (Program Evaluation and Review Technique) on Google Play: https://play.google.com/store/apps/details?id=pl.olekstomek.pert</string>

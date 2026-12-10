@@ -1,5 +1,6 @@
 package pl.olekstomek.pert
 
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -38,9 +39,11 @@ class MainViewModel(savedState: SavedStateHandle) : ViewModel() {
     private var savedTasksData by savedState.saveable { mutableStateOf(DoubleArray(0)) }
     private var lastEstimateData by savedState.saveable { mutableStateOf<DoubleArray?>(null) }
 
-    val savedTasks: List<PertEstimate> get() = savedTasksData.toEstimates()
-    val summary: PertSummary get() = PertSummary.of(savedTasks)
-    val lastEstimate: PertEstimate? get() = lastEstimateData?.toEstimates()?.single()
+    // Derived once per change of the saved data, not on every recomposition (e.g. on each typed character).
+    // Same list instance between changes also lets Compose skip the task list card.
+    val savedTasks: List<PertEstimate> by derivedStateOf { savedTasksData.toEstimates() }
+    val summary: PertSummary by derivedStateOf { PertSummary.of(savedTasks) }
+    val lastEstimate: PertEstimate? by derivedStateOf { lastEstimateData?.toEstimates()?.single() }
 
     fun onInputChange(field: PertField, text: String) {
         when (field) {
@@ -82,15 +85,25 @@ class MainViewModel(savedState: SavedStateHandle) : ViewModel() {
         lastEstimateData = null
     }
 
-    /** @return false when there was nothing to remove. */
-    fun removeLastTask(): Boolean {
-        if (savedTasksData.isEmpty()) return false
+    fun removeLastTask() {
+        if (savedTasksData.isEmpty()) return
         savedTasksData = savedTasksData.copyOf(savedTasksData.size - FIELDS_PER_TASK)
-        return true
     }
 
+    /** Keeps the removed tasks until the next removal, so the user can [undoRemoveAllTasks]. */
+    private var removedTasksData: DoubleArray? = null
+
     fun removeAllTasks() {
+        if (savedTasksData.isEmpty()) return
+        removedTasksData = savedTasksData
         savedTasksData = DoubleArray(0)
+    }
+
+    /** Brings back the tasks of the last [removeAllTasks], in front of any task added since. */
+    fun undoRemoveAllTasks() {
+        val removed = removedTasksData ?: return
+        removedTasksData = null
+        savedTasksData = removed + savedTasksData
     }
 
     private companion object {

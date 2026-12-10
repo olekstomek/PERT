@@ -25,8 +25,10 @@ jobs:
       # Also validates the checksum of gradle-wrapper.jar.
       - uses: gradle/actions/setup-gradle@v6
 
-      - name: Unit tests, lint and debug build
-        run: ./gradlew --continue testDebugUnitTest lintDebug assembleDebug
+      # assembleRelease runs R8 (minify + resource shrinking) and lintVitalRelease, which the debug build skips.
+      # Without a signing config it builds an unsigned APK, which is enough to check that the release build works.
+      - name: Unit tests, lint, debug and release build
+        run: ./gradlew --continue testDebugUnitTest lintDebug assembleDebug assembleRelease
 
       - name: Show lint issues and test summary
         if: always()

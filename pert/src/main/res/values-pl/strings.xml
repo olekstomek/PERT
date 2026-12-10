@@ -25,7 +25,9 @@
     <string name="summary_title">Wszystkie zadania razem</string>
     <string name="remove_last_task">Usuń ostatnie</string>
     <string name="remove_all_tasks">Usuń wszystkie</string>
-    <string name="task_list_empty_message">Lista zadań jest pusta</string>
+    <string name="saved_task_description">Zadanie %1$d: optymistyczny %2$s, najbardziej prawdopodobny %3$s, pesymistyczny %4$s. Oczekiwany czas %5$.1f, odchylenie standardowe %6$.1f</string>
+    <string name="tasks_removed">Usunięto wszystkie zadania</string>
+    <string name="undo">Cofnij</string>
 
     <string name="share">Udostępnij</string>
     <string name="share_text">PERT (Program Evaluation and Review Technique) w Google Play: https://play.google.com/store/apps/details?id=pl.olekstomek.pert</string>

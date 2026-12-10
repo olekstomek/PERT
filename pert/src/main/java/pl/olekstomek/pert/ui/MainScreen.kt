@@ -31,7 +31,9 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -47,7 +49,11 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -98,7 +104,8 @@ fun MainScreen(
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
-    val emptyListMessage = stringResource(R.string.task_list_empty_message)
+    val tasksRemovedMessage = stringResource(R.string.tasks_removed)
+    val undoLabel = stringResource(R.string.undo)
 
     MainContent(
         state = MainScreenState(
@@ -115,12 +122,20 @@ fun MainScreen(
             onInputChange = viewModel::onInputChange,
             onRememberResultsChange = viewModel::onRememberResultsChange,
             onCalculate = viewModel::calculate,
-            onRemoveLastTask = {
-                if (!viewModel.removeLastTask()) {
-                    scope.launch { snackbarHostState.showSnackbar(emptyListMessage) }
+            onRemoveLastTask = viewModel::removeLastTask,
+            onRemoveAllTasks = {
+                viewModel.removeAllTasks()
+                // "Remove all" has no confirmation dialog, so offer a way back instead.
+                scope.launch {
+                    snackbarHostState.currentSnackbarData?.dismiss()
+                    val result = snackbarHostState.showSnackbar(
+                        message = tasksRemovedMessage,
+                        actionLabel = undoLabel,
+                        duration = SnackbarDuration.Long,
+                    )
+                    if (result == SnackbarResult.ActionPerformed) viewModel.undoRemoveAllTasks()
                 }
             },
-            onRemoveAllTasks = viewModel::removeAllTasks,
             onClearFields = viewModel::clearFields,
             onShare = onShare,
             onOpenGitHub = onOpenGitHub,
@@ -307,7 +322,10 @@ private fun PertInputError.messageRes() = when (this) {
 @Composable
 private fun ResultCard(estimate: PertEstimate, modifier: Modifier) {
     Card(
-        modifier = modifier.testTag("result"),
+        // TalkBack reads the new result after "Calculate", without the user having to look for it.
+        modifier = modifier
+            .testTag("result")
+            .semantics { liveRegion = LiveRegionMode.Polite },
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -353,6 +371,16 @@ private fun TaskListCard(
                 )
             } else {
                 tasks.forEachIndexed { index, task ->
+                    // The visual row is terse ("#1  1 / 3 / 12  →  4.2 ± 1.8"), so a screen reader gets words.
+                    val description = stringResource(
+                        R.string.saved_task_description,
+                        index + 1,
+                        task.optimistic.formatInput(),
+                        task.mostLikely.formatInput(),
+                        task.pessimistic.formatInput(),
+                        task.expectedTime,
+                        task.standardDeviation,
+                    )
                     Text(
                         stringResource(
                             R.string.saved_task_row,
@@ -363,6 +391,7 @@ private fun TaskListCard(
                             task.expectedTime,
                             task.standardDeviation,
                         ),
+                        modifier = Modifier.semantics { contentDescription = description },
                         style = MaterialTheme.typography.bodyMedium,
                     )
                 }
@@ -376,7 +405,11 @@ private fun TaskListCard(
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = actions.onRemoveLastTask, modifier = Modifier.weight(1f)) {
+                OutlinedButton(
+                    onClick = actions.onRemoveLastTask,
+                    enabled = tasks.isNotEmpty(),
+                    modifier = Modifier.weight(1f),
+                ) {
                     Icon(painterResource(R.drawable.ic_undo), contentDescription = null, Modifier.size(18.dp))
                     Spacer(Modifier.size(8.dp))
                     Text(stringResource(R.string.remove_last_task))
@@ -397,7 +430,13 @@ private fun TaskListCard(
 
 @Composable
 private fun StatRow(label: Int, value: String, emphasize: Boolean = false) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+    // One focus stop per row, so TalkBack reads "Expected duration, 4.2" instead of two separate items.
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .semantics(mergeDescendants = true) {},
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Text(stringResource(label), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
         Text(
             value,

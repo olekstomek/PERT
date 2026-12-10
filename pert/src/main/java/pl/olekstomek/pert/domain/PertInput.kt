@@ -20,9 +20,16 @@ sealed interface PertInputResult {
 
 object PertInput {
 
+    /** "12", "1.5", "1,5", "2." or ".5": digits with at most one decimal separator, no sign or exponent. */
+    private val PLAIN_DECIMAL = Regex("""\d+([.,]\d*)?|[.,]\d+""")
+
     /**
      * Parses the three text fields typed by the user. Accepts both "1.5" and "1,5", because
      * the decimal keyboard shows a comma in many locales (Polish included).
+     *
+     * Only plain decimals are accepted. [String.toDoubleOrNull] alone would also take "1e9", "5d", "0x1p3"
+     * or "Infinity" (Java's floating-point literal grammar), and "9e307" would overflow the expected time
+     * to infinity.
      */
     fun parse(optimistic: String, mostLikely: String, pessimistic: String): PertInputResult {
         val texts = mapOf(
@@ -34,11 +41,10 @@ object PertInput {
         val values = mutableMapOf<PertField, Double>()
         for ((field, text) in texts) {
             val trimmed = text.trim()
-            val value = trimmed.replace(',', '.').toDoubleOrNull()
+            val value = if (PLAIN_DECIMAL.matches(trimmed)) trimmed.replace(',', '.').toDoubleOrNull() else null
             when {
                 trimmed.isEmpty() -> errors[field] = PertInputError.EMPTY
-                value == null || value.isNaN() || value.isInfinite() || value < 0.0 ->
-                    errors[field] = PertInputError.NOT_A_NUMBER
+                value == null -> errors[field] = PertInputError.NOT_A_NUMBER
 
                 else -> values[field] = value
             }

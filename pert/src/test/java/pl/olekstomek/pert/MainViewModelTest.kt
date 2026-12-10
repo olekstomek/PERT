@@ -2,7 +2,6 @@ package pl.olekstomek.pert
 
 import androidx.lifecycle.SavedStateHandle
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -66,8 +65,10 @@ class MainViewModelTest {
     }
 
     @Test
-    fun `remove last on empty list reports nothing to remove`() {
-        assertFalse(viewModel.removeLastTask())
+    fun `remove last on empty list does nothing`() {
+        viewModel.removeLastTask()
+
+        assertTrue(viewModel.savedTasks.isEmpty())
     }
 
     @Test
@@ -78,12 +79,29 @@ class MainViewModelTest {
             viewModel.calculate()
         }
 
-        assertTrue(viewModel.removeLastTask())
+        viewModel.removeLastTask()
         assertEquals(2, viewModel.savedTasks.size)
         assertEquals(PertEstimate(1.0, 2.0, 4.0), viewModel.savedTasks.last())
 
         viewModel.removeAllTasks()
         assertTrue(viewModel.savedTasks.isEmpty())
+    }
+
+    @Test
+    fun `undo brings back removed tasks before the ones added since`() {
+        viewModel.onRememberResultsChange(true)
+        viewModel.enter("1", "2", "3")
+        viewModel.calculate()
+        viewModel.removeAllTasks()
+        viewModel.enter("4", "5", "6")
+        viewModel.calculate()
+
+        viewModel.undoRemoveAllTasks()
+
+        assertEquals(listOf(PertEstimate(1.0, 2.0, 3.0), PertEstimate(4.0, 5.0, 6.0)), viewModel.savedTasks)
+        // A second undo has nothing left to restore.
+        viewModel.undoRemoveAllTasks()
+        assertEquals(2, viewModel.savedTasks.size)
     }
 
     @Test

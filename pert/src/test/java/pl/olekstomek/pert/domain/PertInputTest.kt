@@ -66,4 +66,21 @@ class PertInputTest {
             PertInput.parse("1", "13", "12"),
         )
     }
+
+    @Test
+    fun `accepts a separator without digits on one side`() {
+        assertEquals(PertInputResult.Valid(PertEstimate(0.5, 2.0, 3.0)), PertInput.parse(",5", "2.", "3"))
+    }
+
+    @Test
+    fun `rejects exponents, type suffixes, hex and special values`() {
+        // All of these are valid for String.toDoubleOrNull (Java's floating-point literal grammar).
+        for (text in listOf("1e3", "9e307", "5d", "5f", "0x1p3", "Infinity", "NaN", "+1", "1,5,0", "1 5")) {
+            assertEquals(
+                text,
+                PertInputResult.Invalid(mapOf(PertField.OPTIMISTIC to PertInputError.NOT_A_NUMBER)),
+                PertInput.parse(text, "1", "2"),
+            )
+        }
+    }
 }

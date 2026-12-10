@@ -9,12 +9,18 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.core.net.toUri
+import androidx.lifecycle.createSavedStateHandle
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import pl.olekstomek.pert.ui.MainScreen
 import pl.olekstomek.pert.ui.theme.PertTheme
 
 class MainActivity : ComponentActivity() {
 
-    private val viewModel: MainViewModel by viewModels()
+    // An explicit factory instead of the default reflective one: nothing for R8 to break in release builds.
+    private val viewModel: MainViewModel by viewModels {
+        viewModelFactory { initializer { MainViewModel(createSavedStateHandle()) } }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

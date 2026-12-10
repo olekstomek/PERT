@@ -53,9 +53,10 @@ class PertEstimateTest {
 
     @Test
     fun `95 percent range is expected time plus minus two sigma`() {
-        val range = PertEstimate(1.0, 3.0, 12.0).range95
-        assertEquals(4.166666666666667 - 2 * 1.8333333333333333, range.start, delta)
-        assertEquals(4.166666666666667 + 2 * 1.8333333333333333, range.endInclusive, delta)
+        // E = 5, sigma = 1: 3..7, well inside 2..8, so nothing is clamped.
+        val range = PertEstimate(2.0, 5.0, 8.0).range95
+        assertEquals(3.0, range.start, delta)
+        assertEquals(7.0, range.endInclusive, delta)
     }
 
     @Test

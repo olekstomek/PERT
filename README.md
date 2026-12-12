@@ -43,4 +43,4 @@ Signing uses these repository secrets (Settings > Secrets and variables > Action
 | `PERT_KEY_PASSWORD` | key password (if empty, the keystore password is used) |
 
 Without them, the workflow signs the APK with a throwaway debug key and marks the release as a pre-release.
-To sign locally, export `PERT_KEYSTORE_FILE` (path to the keystore) and the three other variables without the `PERT_KEYSTORE_BASE64` one, then run `./gradlew assembleRelease`.
+To sign locally, export `PERT_KEYSTORE_FILE` (path to the keystore), `PERT_KEYSTORE_PASSWORD`, `PERT_KEY_ALIAS` and `PERT_KEY_PASSWORD`, then run `./gradlew assembleRelease`.

@@ -27,3 +27,20 @@ Requirements: JDK 17+ and the Android SDK (API 37).
 ```
 
 Stack: Kotlin 2.5, Jetpack Compose + Material 3, AndroidX ViewModel with `SavedStateHandle`, Gradle 9.9 with a version catalog (`gradle/libs.versions.toml`), Android Gradle Plugin 9.5 with built-in Kotlin.
+
+## Release APK
+
+Every release on the [Releases](https://github.com/olekstomek/PERT/releases) page has a signed APK to download.
+To make one, push a tag (`git tag v2.0 && git push origin v2.0`) or run the "Release APK" workflow from the Actions tab.
+
+Signing uses these repository secrets (Settings > Secrets and variables > Actions):
+
+| Secret | Value |
+|---|---|
+| `PERT_KEYSTORE_BASE64` | the keystore file in base64 (`base64 -w 0 pert-release.jks`) |
+| `PERT_KEYSTORE_PASSWORD` | keystore password |
+| `PERT_KEY_ALIAS` | key alias |
+| `PERT_KEY_PASSWORD` | key password (if empty, the keystore password is used) |
+
+Without them, the workflow signs the APK with a throwaway debug key and marks the release as a pre-release.
+To sign locally, export `PERT_KEYSTORE_FILE` (path to the keystore), `PERT_KEYSTORE_PASSWORD`, `PERT_KEY_ALIAS` and `PERT_KEY_PASSWORD`, then run `./gradlew assembleRelease`.

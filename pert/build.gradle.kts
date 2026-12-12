@@ -21,8 +21,30 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Release signing comes from environment variables, so no key or password is kept in the repository.
+    // CI sets them from GitHub secrets (see .github/workflows/release.yml). Locally, export them before assembleRelease.
+    // PERT_SIGN_WITH_DEBUG_KEY=true signs the release with the debug key instead (installable test build only).
+    val releaseKeystore = providers.environmentVariable("PERT_KEYSTORE_FILE").orNull
+    val signWithDebugKey = providers.environmentVariable("PERT_SIGN_WITH_DEBUG_KEY").orNull == "true"
+
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storePassword = providers.environmentVariable("PERT_KEYSTORE_PASSWORD").get()
+                keyAlias = providers.environmentVariable("PERT_KEY_ALIAS").get()
+                keyPassword = providers.environmentVariable("PERT_KEY_PASSWORD").get()
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = when {
+                releaseKeystore != null -> signingConfigs.getByName("release")
+                signWithDebugKey -> signingConfigs.getByName("debug")
+                else -> null
+            }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
